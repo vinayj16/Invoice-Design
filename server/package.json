@@ -1,0 +1,43 @@
+{
+    "name": "invoice-backend",
+    "version": "1.0.0",
+    "description": "Backend API for Ultrakey IT Invoice & Quotation Application",
+    "main": "server.js",
+    "type": "module",
+    "scripts": {
+        "dev": "node --watch server.js",
+        "start": "node server.js",
+        "prisma:generate": "prisma generate",
+        "prisma:migrate": "prisma migrate dev",
+        "prisma:seed": "node prisma/seed.js",
+        "prisma:studio": "prisma studio",
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    },
+    "keywords": [
+        "invoice",
+        "quotation",
+        "api",
+        "express"
+    ],
+    "author": "Ultrakey IT Solutions",
+    "license": "MIT",
+    "dependencies": {
+        "@prisma/client": "^6.3.0",
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "express-rate-limit": "^7.5.0",
+        "helmet": "^8.0.0",
+        "joi": "^17.15.1",
+        "jsonwebtoken": "^9.0.2",
+        "multer": "^1.4.5-lts.1",
+        "nodemailer": "^6.9.16",
+        "pdfkit": "^0.15.1"
+    },
+    "devDependencies": {
+        "jest": "^29.7.0",
+        "prisma": "^6.3.0",
+        "supertest": "^7.0.0"
+    }
+}

@@ -1,0 +1,163 @@
+// Prisma schema for Invoice & Quotation Application
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model for authentication
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // Hashed with bcrypt
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  settings   Settings[]
+  clients    Client[]
+  invoices   Invoice[]
+  quotations Quotation[]
+  emailLogs  EmailLog[]
+
+  @@map("users")
+}
+
+// Settings model - stores user preferences in sections
+model Settings {
+  id        String   @id @default(uuid())
+  userId    String
+  section   String   // 'general', 'business', 'quotation', 'invoices', 'mail', 'payments', 'tax', 'emails'
+  data      Json     // JSON object containing section-specific settings
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, section])
+  @@map("settings")
+}
+
+// Client model
+model Client {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  email     String?
+  phone     String?
+  address   String?
+  city      String?
+  state     String?
+  zip       String?
+  country   String?
+  taxId     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoices   Invoice[]
+  quotations Quotation[]
+  payments   Payment[]
+
+  @@index([userId])
+  @@map("clients")
+}
+
+// Invoice model
+model Invoice {
+  id         String   @id @default(uuid())
+  userId     String
+  clientId   String
+  number     String   // e.g., "INV0001"
+  date       DateTime
+  dueDate    DateTime
+  subtotal   Float
+  tax        Float    @default(0)
+  total      Float
+  status     String   @default("unpaid") // 'unpaid', 'paid', 'overdue'
+  notes      String?
+  lineItems  Json     // Array of line items with qty, name, description, rate, amount
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  client   Client    @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  payments Payment[]
+
+  @@unique([userId, number])
+  @@index([userId, status])
+  @@index([clientId])
+  @@map("invoices")
+}
+
+// Payment model for tracking transactions against invoices
+model Payment {
+  id        String   @id @default(uuid())
+  userId    String
+  invoiceId String
+  amount    Float
+  date      DateTime @default(now())
+  method    String   // 'Cash', 'Bank Transfer', 'Online', 'Cheque', etc.
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([invoiceId])
+  @@map("payments")
+}
+
+// Quotation model
+model Quotation {
+  id           String   @id @default(uuid())
+  userId       String
+  clientId     String
+  number       String   // e.g., "QUO0001"
+  date         DateTime
+  validityDate DateTime
+  subtotal     Float
+  tax          Float    @default(0)
+  total        Float
+  lineItems    Json     // Array of line items
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  client Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, number])
+  @@index([userId])
+  @@index([clientId])
+  @@map("quotations")
+}
+
+// Email log for tracking sent emails
+model EmailLog {
+  id             String   @id @default(uuid())
+  userId         String
+  type           String   // 'invoice', 'quote', 'payment', 'reminder'
+  recipientEmail String
+  subject        String
+  status         String   @default("sent") // 'sent', 'failed'
+  errorMessage   String?
+  sentAt         DateTime @default(now())
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("email_logs")
+}
