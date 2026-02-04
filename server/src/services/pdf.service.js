@@ -1,6 +1,5 @@
 import PDFDocument from 'pdfkit'
 
-/** Strip HTML tags for plain-text PDF output */
 function stripHtml(html) {
     if (!html || typeof html !== 'string') return ''
     return html
@@ -24,7 +23,6 @@ export const generateInvoicePDF = (invoice, client, settings) => {
         const business = settings?.business || {}
         const taxSettings = settings?.tax || {}
 
-        // Header
         doc.fontSize(20).text(business.legalName || 'Ultrakey IT Solutions', { align: 'left' })
         doc.fontSize(10).text(business.address || '', { align: 'left' })
         doc.text(`${business.city || ''}, ${business.state || ''} ${business.zip || ''}`, { align: 'left' })
@@ -37,14 +35,12 @@ export const generateInvoicePDF = (invoice, client, settings) => {
         doc.text(`Due Date: ${new Date(invoice.dueDate).toLocaleDateString()}`, { align: 'right' })
         doc.moveDown()
 
-        // Bill To
         doc.fontSize(12).text('Bill To:', { underline: true })
         doc.fontSize(10).text(client.name)
         if (client.address) doc.text(client.address)
         if (client.email) doc.text(client.email)
         doc.moveDown()
 
-        // Table Header
         const tableTop = 250
         doc.fontSize(10).font('Helvetica-Bold')
         doc.text('Description', 50, tableTop)
@@ -66,7 +62,6 @@ export const generateInvoicePDF = (invoice, client, settings) => {
         doc.moveTo(50, y).lineTo(550, y).stroke()
         y += 10
 
-        // Totals
         doc.text('Subtotal:', 350, y, { width: 100, align: 'right' })
         doc.text(invoice.subtotal.toFixed(2), 450, y, { width: 100, align: 'right' })
         y += 15
@@ -83,7 +78,6 @@ export const generateInvoicePDF = (invoice, client, settings) => {
         doc.font('Helvetica')
         y += 25
 
-        // Terms & Conditions (from invoice settings)
         const invTerms = settings?.invoices?.terms
         if (invTerms) {
             const termsText = stripHtml(invTerms)
@@ -92,7 +86,6 @@ export const generateInvoicePDF = (invoice, client, settings) => {
             doc.fontSize(8).text(termsText, 50, y, { width: 500, align: 'left' })
         }
 
-        // Footer (from invoice settings)
         const invFooter = settings?.invoices?.footer
         if (invFooter) {
             doc.fontSize(8).text(stripHtml(invFooter), 50, 700, { align: 'center', width: 500 })
@@ -115,7 +108,6 @@ export const generateQuotePDF = (quote, client, settings) => {
         const business = settings?.business || {}
         const taxSettings = settings?.tax || {}
 
-        // Header
         doc.fontSize(20).text(business.legalName || 'Ultrakey IT Solutions', { align: 'left' })
         doc.fontSize(10).text(business.address || '', { align: 'left' })
         doc.text(`${business.city || ''}, ${business.state || ''} ${business.zip || ''}`, { align: 'left' })
@@ -128,14 +120,12 @@ export const generateQuotePDF = (quote, client, settings) => {
         doc.text(`Valid Until: ${new Date(quote.validityDate).toLocaleDateString()}`, { align: 'right' })
         doc.moveDown()
 
-        // Quote To
         doc.fontSize(12).text('Quote To:', { underline: true })
         doc.fontSize(10).text(client.name)
         if (client.address) doc.text(client.address)
         if (client.email) doc.text(client.email)
         doc.moveDown()
 
-        // Table Header
         const tableTop = 250
         doc.fontSize(10).font('Helvetica-Bold')
         doc.text('Description', 50, tableTop)
@@ -157,7 +147,6 @@ export const generateQuotePDF = (quote, client, settings) => {
         doc.moveTo(50, y).lineTo(550, y).stroke()
         y += 10
 
-        // Totals
         doc.text('Subtotal:', 350, y, { width: 100, align: 'right' })
         doc.text(quote.subtotal.toFixed(2), 450, y, { width: 100, align: 'right' })
         y += 15
@@ -174,7 +163,6 @@ export const generateQuotePDF = (quote, client, settings) => {
         doc.font('Helvetica')
         y += 25
 
-        // Terms & Conditions (from quotation settings)
         const quoTerms = settings?.quotation?.terms
         if (quoTerms) {
             doc.fontSize(9).text('Terms & Conditions:', 50, y, { continued: false })
@@ -182,7 +170,6 @@ export const generateQuotePDF = (quote, client, settings) => {
             doc.fontSize(8).text(stripHtml(quoTerms), 50, y, { width: 500, align: 'left' })
         }
 
-        // Footer (from quotation settings)
         const quoFooter = settings?.quotation?.footer
         if (quoFooter) {
             doc.fontSize(8).text(stripHtml(quoFooter), 50, 700, { align: 'center', width: 500 })

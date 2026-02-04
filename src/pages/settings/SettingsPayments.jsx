@@ -122,7 +122,6 @@ export default function SettingsPayments() {
         </div>
       </div>
 
-      {/* Payment Methods */}
       <div className="bg-white rounded-lg shadow border border-slate-200 p-6 space-y-6">
         <h3 className="text-lg font-bold text-slate-800">Payment Methods</h3>
 

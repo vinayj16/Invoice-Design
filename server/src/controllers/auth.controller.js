@@ -6,7 +6,6 @@ export const register = async (req, res, next) => {
     try {
         const { name, email, password } = req.validatedBody
 
-        // Check if user exists
         const existingUser = await prisma.user.findUnique({
             where: { email }
         })
@@ -15,10 +14,8 @@ export const register = async (req, res, next) => {
             return res.status(409).json({ error: 'User already exists' })
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10)
 
-        // Create user
         const user = await prisma.user.create({
             data: {
                 name,
@@ -27,14 +24,12 @@ export const register = async (req, res, next) => {
             }
         })
 
-        // Generate token
         const token = jwt.sign(
             { userId: user.id },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
         )
 
-        // Return user without password
         const { password: _, ...userWithoutPassword } = user
 
         res.status(201).json({
@@ -50,7 +45,6 @@ export const login = async (req, res, next) => {
     try {
         const { email, password } = req.validatedBody
 
-        // Find user
         const user = await prisma.user.findUnique({
             where: { email }
         })
@@ -59,21 +53,18 @@ export const login = async (req, res, next) => {
             return res.status(401).json({ error: 'Invalid credentials' })
         }
 
-        // Check password
         const valid = await bcrypt.compare(password, user.password)
 
         if (!valid) {
             return res.status(401).json({ error: 'Invalid credentials' })
         }
 
-        // Generate token
         const token = jwt.sign(
             { userId: user.id },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
         )
 
-        // Return user without password
         const { password: _, ...userWithoutPassword } = user
 
         res.json({
@@ -87,8 +78,6 @@ export const login = async (req, res, next) => {
 
 export const getMe = async (req, res, next) => {
     try {
-        // User is already attached to req by authenticate middleware
-        // But we might want to fetch fresh data
         const user = await prisma.user.findUnique({
             where: { id: req.user.id },
             select: {

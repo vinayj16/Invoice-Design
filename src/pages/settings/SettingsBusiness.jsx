@@ -20,7 +20,7 @@ export default function SettingsBusiness() {
   const businessName = b.businessName ?? b.legalName ?? 'Ultrakey IT Solutions Private Limited'
   const address = b.address ?? ''
   const extraBusinessInfo = b.extraBusinessInfo ?? (b.taxId ? `<br><b>GST No:</b> ${b.taxId}` : '')
-  const website = b.website ?? 'https://ultrakeyit.com'
+  const website = b.website ?? ''
 
   return (
     <div>

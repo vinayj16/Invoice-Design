@@ -5,19 +5,16 @@ const prisma = new PrismaClient()
 
 export const authenticate = async (req, res, next) => {
     try {
-        // Get token from Authorization header
         const authHeader = req.headers.authorization
 
         if (!authHeader || !authHeader.startsWith('Bearer ')) {
             return res.status(401).json({ error: 'Authentication required. Please provide a valid token.' })
         }
 
-        const token = authHeader.substring(7) // Remove 'Bearer ' prefix
+        const token = authHeader.substring(7)
 
-        // Verify token
         const decoded = jwt.verify(token, process.env.JWT_SECRET)
 
-        // Get user from database
         const user = await prisma.user.findUnique({
             where: { id: decoded.userId },
             select: { id: true, email: true, name: true }
@@ -27,7 +24,6 @@ export const authenticate = async (req, res, next) => {
             return res.status(401).json({ error: 'User not found. Token may be invalid.' })
         }
 
-        // Attach user to request
         req.user = user
         next()
     } catch (error) {

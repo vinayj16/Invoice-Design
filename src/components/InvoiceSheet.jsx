@@ -5,13 +5,11 @@ export default function InvoiceSheet({ invoice, client, settings }) {
   const tax = settings?.tax
   const items = invoice.lineItems || []
 
-  // helpers
   const fmt = (n) => (n != null ? `₹${Number(n).toLocaleString()}` : '—')
   const text = (t) => (t ? String(t) : '—')
 
   return (
     <div className="bg-white shadow-lg border border-slate-300 mx-auto max-w-[210mm] min-h-[297mm] p-[8mm] text-sm text-slate-800 print:shadow-none print:border-none print:max-w-none print:min-h-none print:p-0">
-      {/* Header */}
       <div className="p-6 flex justify-between items-start border-b border-slate-300">
         <div>
           {business.logo ? (
@@ -32,7 +30,6 @@ export default function InvoiceSheet({ invoice, client, settings }) {
         </div>
       </div>
 
-      {/* From / To */}
       <div className="flex border-b border-slate-300">
         <div className="flex-1 border-r border-slate-300 p-4 bg-slate-100">
           <h4 className="font-semibold mb-1">From:</h4>
@@ -52,7 +49,6 @@ export default function InvoiceSheet({ invoice, client, settings }) {
         </div>
       </div>
 
-      {/* Line items */}
       <table className="w-full text-xs">
         <thead>
           <tr className="bg-slate-700 text-white">
@@ -82,7 +78,6 @@ export default function InvoiceSheet({ invoice, client, settings }) {
         </tbody>
       </table>
 
-      {/* Totals */}
       <div className="flex justify-end pr-6 py-4">
         <table className="text-xs w-60">
           <tbody>
@@ -123,12 +118,10 @@ export default function InvoiceSheet({ invoice, client, settings }) {
         </table>
       </div>
 
-      {/* Payment Instructions */}
       {settings.payments?.genericPayment && (
         <div className="p-4 border-t border-slate-300 text-[11px] bg-slate-50" dangerouslySetInnerHTML={{ __html: settings.payments.genericPayment }} />
       )}
 
-      {/* Footer */}
       <div className="p-4 border-t border-slate-300 text-center text-[10px] text-slate-600">
         {settings.invoices?.footer || 'Thanks for choosing our company'}
       </div>

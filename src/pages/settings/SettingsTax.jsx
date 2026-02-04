@@ -16,7 +16,6 @@ export default function SettingsTax() {
         <h3 className="text-lg font-bold text-slate-800">Tax Settings</h3>
         <InfoBox>Here you will find all Tax-related settings.</InfoBox>
 
-        {/* Prices entered with tax */}
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Prices entered with tax</label>
           <div className="space-y-2 ml-4">
@@ -42,7 +41,6 @@ export default function SettingsTax() {
             </label>
           </div>
         </div>
-        {/* Tax percentage */}
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Tax Percentage</label>
           <input
@@ -54,7 +52,6 @@ export default function SettingsTax() {
           <p className="text-xs text-slate-500 mt-1">Default tax percentage. Set to 0 or leave blank for no tax.</p>
         </div>
 
-        {/* Tax name */}
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">Tax Name</label>
           <input

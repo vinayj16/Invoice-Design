@@ -1,7 +1,6 @@
 export const errorHandler = (err, req, res, next) => {
     console.error('Error:', err)
 
-    // Prisma errors
     if (err.code === 'P2002') {
         return res.status(409).json({
             error: 'Duplicate entry',

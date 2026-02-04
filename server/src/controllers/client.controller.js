@@ -7,7 +7,6 @@ export const getClients = async (req, res, next) => {
         const limit = parseInt(req.query.limit) || 10
         const search = req.query.search || ''
 
-        // Build where clause
         const where = {
             userId,
             ...(search && {
@@ -15,10 +14,8 @@ export const getClients = async (req, res, next) => {
             })
         }
 
-        // Get total count
         const total = await prisma.client.count({ where })
 
-        // Get data
         const clients = await prisma.client.findMany({
             where,
             skip: (page - 1) * limit,
@@ -83,7 +80,6 @@ export const updateClient = async (req, res, next) => {
         const userId = req.user.id
         const data = req.validatedBody
 
-        // Verify ownership
         const existing = await prisma.client.findFirst({
             where: { id, userId }
         })
@@ -108,7 +104,6 @@ export const deleteClient = async (req, res, next) => {
         const { id } = req.params
         const userId = req.user.id
 
-        // Verify ownership
         const existing = await prisma.client.findFirst({
             where: { id, userId }
         })
@@ -117,9 +112,6 @@ export const deleteClient = async (req, res, next) => {
             return res.status(404).json({ error: 'Client not found' })
         }
 
-        // Check for related records (handled by Prisma @relation(onDelete: Restrict) typically, 
-        // but here schema has invoices referring to client. 
-        // If we want to prevent deletion if invoices exist:
         const invoiceCount = await prisma.invoice.count({ where: { clientId: id } })
         if (invoiceCount > 0) {
             return res.status(400).json({

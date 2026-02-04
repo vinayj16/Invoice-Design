@@ -244,7 +244,6 @@ export default function InvoiceAdd() {
       />
 
       <form onSubmit={handleSubmit} className="flex flex-col lg:flex-row gap-6">
-        {/* Left column – main content */}
         <div className="flex-1 min-w-0">
           <Collapsible title="Description" defaultOpen={true}>
             <div className="border border-slate-300 rounded-lg overflow-hidden">
@@ -318,7 +317,6 @@ export default function InvoiceAdd() {
           <p className="text-sm text-slate-500 mt-4">Thank you for using our service.</p>
         </div>
 
-        {/* Right sidebar */}
         <aside className="w-full lg:w-80 shrink-0 space-y-4">
           <div className="bg-white border border-slate-200 rounded-lg p-4 sticky top-4">
             <button

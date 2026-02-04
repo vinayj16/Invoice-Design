@@ -1,8 +1,3 @@
-/**
- * Email template preview – matches Gmail’s in-app design:
- * White message area, Gmail-like typography (#3c4043), link blue (#1a73e8),
- * subtle padding and spacing as in Gmail.
- */
 export default function EmailTemplatePreview({ settings, mail }) {
   const business = settings?.business || {}
   const logoUrl = business.logo || business.logoUrl || ''
@@ -16,7 +11,6 @@ export default function EmailTemplatePreview({ settings, mail }) {
     .replace('{{year}}', new Date().getFullYear().toString())
     .replace('{{company}}', companyName)
 
-  // Gmail-style colors and spacing
   const styles = {
     wrapper: { backgroundColor: '#f6f8fc', padding: 20, fontFamily: '"Roboto", Arial, sans-serif' },
     card: { maxWidth: 560, margin: '0 auto', backgroundColor: '#ffffff', padding: '24px 32px', boxShadow: '0 1px 2px rgba(60,64,67,0.1)' },
@@ -32,7 +26,7 @@ export default function EmailTemplatePreview({ settings, mail }) {
       <p className="text-xs text-slate-500 mb-2">Preview — as in Gmail (Roboto, #3c4043 text, #1a73e8 links)</p>
       <div style={styles.wrapper}>
         <div style={styles.card}>
-          {/* Logo */}
+          
           <div style={{ textAlign: 'center', marginBottom: 24 }}>
             {logoUrl ? (
               <img src={logoUrl} alt={companyName} style={{ maxHeight: 48, objectFit: 'contain' }} />
@@ -44,10 +38,8 @@ export default function EmailTemplatePreview({ settings, mail }) {
             )}
           </div>
 
-          {/* Greeting */}
           <p style={styles.bodyText}>{greeting}</p>
 
-          {/* Message with highlighted "new invoice" */}
           <p style={styles.bodyText}>
             {message.split('new invoice').length > 1 ? (
               <>
@@ -60,14 +52,12 @@ export default function EmailTemplatePreview({ settings, mail }) {
             )}
           </p>
 
-          {/* Link – Gmail blue */}
           <p style={{ margin: '0 0 20px' }}>
             <a href="#" onClick={(e) => e.preventDefault()} style={styles.link}>
               {viewLink}
             </a>
           </p>
 
-          {/* CTA Button – Gmail primary blue */}
           <p style={{ margin: '0 0 28px' }}>
             <span style={styles.button}>
               {buttonText.includes('invoice') ? (
@@ -82,7 +72,6 @@ export default function EmailTemplatePreview({ settings, mail }) {
             </span>
           </p>
 
-          {/* Footer – Gmail grey */}
           <p style={styles.footer}>{footerText}</p>
         </div>
       </div>

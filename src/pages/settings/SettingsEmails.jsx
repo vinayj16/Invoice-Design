@@ -41,7 +41,6 @@ export default function SettingsEmails() {
     <div>
       <h1 className="text-2xl font-bold text-slate-800 mb-6">Email Settings</h1>
       <div className="space-y-6">
-        {/* General email settings */}
         <div className="bg-white rounded-lg shadow border border-slate-200 p-6">
           <h3 className="text-lg font-semibold text-slate-800 mb-4">General Settings</h3>
           <div className="space-y-4">
@@ -55,7 +54,6 @@ export default function SettingsEmails() {
           </div>
         </div>
 
-        {/* Quote available */}
         <div className="bg-white rounded-lg shadow border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-slate-800">Quote Available</h3>
@@ -71,7 +69,6 @@ export default function SettingsEmails() {
           </div>
         </div>
 
-        {/* Invoice available */}
         <div className="bg-white rounded-lg shadow border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-slate-800">Invoice Available</h3>
@@ -87,7 +84,6 @@ export default function SettingsEmails() {
           </div>
         </div>
 
-        {/* Payment received */}
         <div className="bg-white rounded-lg shadow border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-slate-800">Payment Received</h3>
@@ -102,7 +98,6 @@ export default function SettingsEmails() {
           </div>
         </div>
 
-        {/* Payment reminder */}
         <div className="bg-white rounded-lg shadow border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-slate-800">Payment Reminder</h3>

@@ -48,7 +48,6 @@ export const sendInvoiceEmail = async (invoice, client, settings, pdfBuffer) => 
     try {
         const info = await transporter.sendMail(mailOptions)
 
-        // Log to DB
         await prisma.emailLog.create({
             data: {
                 userId: invoice.userId,

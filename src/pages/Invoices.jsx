@@ -128,7 +128,6 @@ export default function Invoices() {
     <div className="max-w-6xl">
       <h1 className="text-2xl font-bold text-slate-800 mb-2">13. Invoices Display Example and Make Sure add pagination in the Bottom Right</h1>
 
-      {/* Status filters */}
       <div className="flex flex-wrap gap-2 mb-3 border-b border-slate-200 pb-3">
         {[
           { key: 'all', label: 'All', count: counts.all },
@@ -157,7 +156,6 @@ export default function Invoices() {
         ))}
       </div>
 
-      {/* Action and filter bar */}
       <div className="flex flex-wrap items-center gap-2 mb-4">
         <select
           value={bulkAction}
@@ -290,7 +288,6 @@ export default function Invoices() {
               </table>
             </div>
 
-            {/* Pagination at bottom right */}
             <div className="px-4 py-3 border-t border-slate-200 flex justify-end">
               <Pagination
                 currentPage={page}

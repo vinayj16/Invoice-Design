@@ -1,6 +1,5 @@
 import { jsPDF } from 'jspdf'
 
-/** Strip HTML for plain-text PDF output */
 function stripHtml(html) {
   if (!html || typeof html !== 'string') return ''
   return html

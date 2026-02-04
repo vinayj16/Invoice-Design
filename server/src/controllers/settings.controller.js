@@ -8,7 +8,6 @@ export const getAllSettings = async (req, res, next) => {
             where: { userId }
         })
 
-        // Transform array to object { general: {...}, business: {...} }
         const formattedSettings = settings.reduce((acc, curr) => {
             acc[curr.section] = curr.data
             return acc
@@ -44,7 +43,7 @@ export const updateSettings = async (req, res, next) => {
     try {
         const userId = req.user.id
         const { section } = req.params
-        const data = req.validatedBody // or req.body since schema is unknown(true)
+        const data = req.validatedBody
 
         const updated = await prisma.settings.upsert({
             where: {

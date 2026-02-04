@@ -11,7 +11,6 @@ export default function SettingsPdf() {
 
   const sampleInvoice = () => {
     if (invoices.length) return invoices[0]
-    // create a simple sample using predefined settings
     return {
       id: 'sample',
       number: 'SAMPLE-001',
@@ -84,7 +83,6 @@ export default function SettingsPdf() {
     <div>
       <h1 className="text-2xl font-bold text-slate-800 mb-6">PDF Settings</h1>
 
-      {/* Invoice preview */}
       <div className="space-y-4 mb-12">
         <h2 className="text-lg font-semibold text-slate-700">Invoice Preview</h2>
         <InvoiceSheet invoice={inv} client={invClient} settings={settings} />
@@ -99,7 +97,6 @@ export default function SettingsPdf() {
         </div>
       </div>
 
-      {/* Quote preview */}
       <div className="space-y-4">
         <h2 className="text-lg font-semibold text-slate-700">Quotation Preview</h2>
         <QuoteSheet quote={quo} client={quoClient} settings={settings} />

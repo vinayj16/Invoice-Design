@@ -3,7 +3,6 @@ import bcrypt from 'bcryptjs'
 
 const prisma = new PrismaClient()
 
-// Default settings matching frontend defaults
 const defaultSettings = {
     general: {
         companyName: 'Ultrakey IT Solutions Private Limited',
@@ -113,7 +112,6 @@ const defaultSettings = {
 async function main() {
     console.log('🌱 Seeding database...')
 
-    // Create demo user
     const hashedPassword = await bcrypt.hash('password123', 10)
 
     const user = await prisma.user.upsert({
@@ -128,7 +126,6 @@ async function main() {
 
     console.log('✅ Created demo user:', user.email)
 
-    // Create default settings for demo user
     const sections = Object.keys(defaultSettings)
     for (const section of sections) {
         await prisma.settings.upsert({
@@ -150,7 +147,6 @@ async function main() {
         console.log(`✅ Created/Updated settings section: ${section}`)
     }
 
-    // Create sample client
     const client = await prisma.client.create({
         data: {
             userId: user.id,
@@ -168,7 +164,6 @@ async function main() {
 
     console.log('✅ Created sample client:', client.name)
 
-    // Create sample invoice
     const invoice = await prisma.invoice.create({
         data: {
             userId: user.id,
@@ -191,7 +186,6 @@ async function main() {
 
     console.log('✅ Created sample invoice:', invoice.number)
 
-    // Create sample quotation
     const quote = await prisma.quotation.create({
         data: {
             userId: user.id,

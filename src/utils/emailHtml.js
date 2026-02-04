@@ -1,10 +1,6 @@
-/**
- * Generates HTML for invoice notification emails matching Gmail’s in-app design.
- * Uses Gmail-like colors (#3c4043 text, #1a73e8 links, #f6f8fc background) and inline styles.
- */
-export function buildInvoiceEmailHtml({ companyName, logoUrl, clientName, invoiceNumber, viewLink, buttonText, footerText }) {
-  const greeting = `Hi ${clientName},`
-  const viewLinkDisplay = viewLink || '#'
+export function generateInvoiceEmailHtml({ invoice, client, settings }) {
+  const greeting = `Hi ${client.clientName},`
+  const viewLinkDisplay = invoice.viewLink || '#'
 
   return `
 <!DOCTYPE html>

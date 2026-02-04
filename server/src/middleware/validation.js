@@ -1,6 +1,5 @@
 import Joi from 'joi'
 
-// Validation middleware factory
 export const validate = (schema) => {
     return (req, res, next) => {
         const { error, value } = schema.validate(req.body, {
@@ -24,9 +23,7 @@ export const validate = (schema) => {
     }
 }
 
-// Validation schemas
 export const schemas = {
-    // Auth schemas
     register: Joi.object({
         name: Joi.string().min(2).max(100).required(),
         email: Joi.string().email().required(),
@@ -38,7 +35,6 @@ export const schemas = {
         password: Joi.string().required()
     }),
 
-    // Client schema
     client: Joi.object({
         name: Joi.string().min(2).max(200).required(),
         email: Joi.string().email().allow('', null),
@@ -51,7 +47,6 @@ export const schemas = {
         taxId: Joi.string().max(50).allow('', null)
     }),
 
-    // Line item schema (used in invoice and quote)
     lineItem: Joi.object({
         id: Joi.string().allow('', null),
         qty: Joi.number().min(0).required(),
@@ -61,7 +56,6 @@ export const schemas = {
         amount: Joi.number().min(0).required()
     }),
 
-    // Invoice schema
     invoice: Joi.object({
         clientId: Joi.string().uuid().required(),
         date: Joi.date().required(),
@@ -81,7 +75,6 @@ export const schemas = {
         status: Joi.string().valid('unpaid', 'paid', 'overdue').default('unpaid')
     }),
 
-    // Quotation schema
     quotation: Joi.object({
         clientId: Joi.string().uuid().required(),
         date: Joi.date().required(),
@@ -100,15 +93,12 @@ export const schemas = {
         notes: Joi.string().max(1000).allow('', null)
     }),
 
-    // Settings schema (flexible - accepts any JSON object)
     settings: Joi.object().unknown(true),
 
-    // Invoice status update
     invoiceStatus: Joi.object({
         status: Joi.string().valid('unpaid', 'paid', 'overdue').required()
     }),
 
-    // Payment schema
     payment: Joi.object({
         invoiceId: Joi.string().uuid().required(),
         amount: Joi.number().min(0).required(),

@@ -9,7 +9,7 @@ export default function ClientAdd() {
   const clients = app?.clients ?? []
   const [saving, setSaving] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
-  const [source, setSource] = useState('new') // 'new' | 'existing'
+  const [source, setSource] = useState('new')
   const [existingClientId, setExistingClientId] = useState('')
   const [form, setForm] = useState({
     name: '',
@@ -29,7 +29,6 @@ export default function ClientAdd() {
     taxId: '',
   })
 
-  // Prefill from existing client when dropdown selection changes
   useEffect(() => {
     if (source !== 'existing' || !existingClientId) return
     const client = clients.find((c) => c.id === existingClientId)
@@ -99,7 +98,6 @@ export default function ClientAdd() {
       <div className="flex min-h-full items-center justify-center p-4">
         <div className="fixed inset-0 bg-slate-900/50" onClick={handleClose} aria-hidden="true" />
         <div className="relative w-full max-w-2xl rounded-xl bg-white shadow-xl">
-          {/* Header */}
           <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-4">
             <h2 className="text-lg font-bold text-slate-800">Add New Client</h2>
             <button
@@ -118,7 +116,6 @@ export default function ClientAdd() {
               For help see our support page about <Link to="/clients" className="text-blue-600 underline hover:text-blue-800">Clients</Link>.
             </p>
 
-            {/* Add new client from */}
             <div className="mb-5">
               <label className="mb-2 block text-sm font-medium text-slate-700">Add new client from:</label>
               <div className="flex gap-6">
@@ -145,7 +142,6 @@ export default function ClientAdd() {
               </div>
             </div>
 
-            {/* Existing User: dropdown + Business/Client Name, Address, Extra Info */}
             {source === 'existing' && (
               <div className="space-y-4">
                 {clients.length === 0 && (
@@ -211,7 +207,6 @@ export default function ClientAdd() {
               </div>
             )}
 
-            {/* Create New User: full form */}
             {source === 'new' && (
               <div className="space-y-4">
                 <div>

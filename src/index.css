@@ -23,7 +23,6 @@ body {
   overflow: hidden;
 }
 
-/* General info/comment styling */
 .info-box {
   display: flex;
   align-items: flex-start;
@@ -51,7 +50,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Warning/notice styling */
 .warn-box {
   display: flex;
   align-items: flex-start;

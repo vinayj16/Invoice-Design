@@ -64,7 +64,6 @@ export const createPayment = async (req, res, next) => {
             }
         })
 
-        // Mark invoice as paid if total payments >= invoice total
         const totalPaid = await prisma.payment.aggregate({
             where: { invoiceId },
             _sum: { amount: true }
@@ -100,7 +99,6 @@ export const deletePayment = async (req, res, next) => {
             where: { id }
         })
 
-        // Re-check invoice; if total payments < total, set status back to unpaid
         const invoice = await prisma.invoice.findUnique({
             where: { id: payment.invoiceId }
         })

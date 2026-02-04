@@ -1,5 +1,3 @@
-// Prisma schema for Invoice & Quotation Application
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,12 +11,11 @@ datasource db {
 model User {
   id        String   @id @default(uuid())
   email     String   @unique
-  password  String   // Hashed with bcrypt
+  password  String   
   name      String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations
   settings   Settings[]
   clients    Client[]
   invoices   Invoice[]
@@ -28,22 +25,19 @@ model User {
   @@map("users")
 }
 
-// Settings model - stores user preferences in sections
 model Settings {
   id        String   @id @default(uuid())
   userId    String
-  section   String   // 'general', 'business', 'quotation', 'invoices', 'mail', 'payments', 'tax', 'emails'
-  data      Json     // JSON object containing section-specific settings
+  section   String   
+  data      Json     
   updatedAt DateTime @updatedAt
 
-  // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, section])
   @@map("settings")
 }
 
-// Client model
 model Client {
   id        String   @id @default(uuid())
   userId    String
@@ -59,7 +53,6 @@ model Client {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations
   user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   invoices   Invoice[]
   quotations Quotation[]
@@ -69,24 +62,22 @@ model Client {
   @@map("clients")
 }
 
-// Invoice model
 model Invoice {
   id         String   @id @default(uuid())
   userId     String
   clientId   String
-  number     String   // e.g., "INV0001"
+  number     String   
   date       DateTime
   dueDate    DateTime
   subtotal   Float
   tax        Float    @default(0)
   total      Float
-  status     String   @default("unpaid") // 'unpaid', 'paid', 'overdue'
+  status     String   @default("unpaid") 
   notes      String?
-  lineItems  Json     // Array of line items with qty, name, description, rate, amount
+  lineItems  Json     
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
-  // Relations
   user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   client   Client    @relation(fields: [clientId], references: [id], onDelete: Restrict)
   payments Payment[]
@@ -97,19 +88,17 @@ model Invoice {
   @@map("invoices")
 }
 
-// Payment model for tracking transactions against invoices
 model Payment {
   id        String   @id @default(uuid())
   userId    String
   invoiceId String
   amount    Float
   date      DateTime @default(now())
-  method    String   // 'Cash', 'Bank Transfer', 'Online', 'Cheque', etc.
+  method    String   
   notes     String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 
@@ -118,23 +107,22 @@ model Payment {
   @@map("payments")
 }
 
-// Quotation model
 model Quotation {
   id           String   @id @default(uuid())
   userId       String
   clientId     String
-  number       String   // e.g., "QUO0001"
+  number       String   
   date         DateTime
   validityDate DateTime
   subtotal     Float
   tax          Float    @default(0)
   total        Float
-  lineItems    Json     // Array of line items
+  lineItems    Json     
   notes        String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  // Relations
+
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
   client Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
 
@@ -144,18 +132,16 @@ model Quotation {
   @@map("quotations")
 }
 
-// Email log for tracking sent emails
 model EmailLog {
   id             String   @id @default(uuid())
   userId         String
-  type           String   // 'invoice', 'quote', 'payment', 'reminder'
+  type           String   
   recipientEmail String
   subject        String
-  status         String   @default("sent") // 'sent', 'failed'
+  status         String   @default("sent")  
   errorMessage   String?
   sentAt         DateTime @default(now())
 
-  // Relations
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, type])
